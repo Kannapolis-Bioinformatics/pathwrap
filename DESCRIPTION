@@ -54,7 +54,9 @@ Imports:
     scales,
     dplyr
 Depends: 
-    R (>= 4.4.0)
+    R (>= 4.4.0),
+    pathview,
+    gage
 License: MIT 
 biocViews: 
     Alignment,
