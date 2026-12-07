@@ -50,6 +50,12 @@ check_references <- function(ref.dir, entity){
                         lib = .libPaths()[1] )",collapse = ""))
             return(invisible(NULL)) }
     } else {
+        if (!dir.exists(ref.dir)) stop("ref.dir does not exist: ", ref.dir)
+        ref.dir <- normalizePath(ref.dir, mustWork = TRUE) 
+        if (file.access(ref.dir, 2) != 0) {
+            stop("ref.dir must be writable: QuasR builds the aligner index next to the ",
+                 "genome FASTA. Copy or link the reference files into a writable folder: ", ref.dir)
+        }
             geneAnnotation <- list.files(ref.dir, "\\.gtf$|\\.gff$", 
                                          full.names = TRUE)[1]
             genomeFile <- list.files(ref.dir, "\\.fa$|\\.fna$|\\.fa.gz$",

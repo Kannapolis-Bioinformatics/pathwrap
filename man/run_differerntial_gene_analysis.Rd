@@ -37,6 +37,7 @@ run_differerntial_gene_analysis(
 fold change values
 }
 \description{
-Prepare to run standard DESeq2 or edgeR for differential gene expression analysis and plot
-volcano plots
+Builds the sample table and design formula once and passes the same
+design to either tool, so unpaired and paired comparisons are handled
+identically by DESeq2 and edgeR.
 }

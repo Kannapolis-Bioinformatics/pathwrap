@@ -2,34 +2,35 @@
 % Please edit documentation in R/path_rna_deseq2.R
 \name{run_deseq2}
 \alias{run_deseq2}
-\title{Run standard DESeq2 for differential gene expression analysis and plot
-volcano plots}
+\title{Run DESeq2 for differential gene expression analysis and plot volcano,
+PCA and heatmap}
 \usage{
 run_deseq2(cnts, outdir, entity, formula_object, coldat, npca, nheatmap)
 }
 \arguments{
-\item{cnts}{:counts of gene as data.frame or filename of count of gene,one count per sample per gene , sample in row}
+\item{cnts}{gene counts as data.frame, genes in rows, samples in columns}
 
-\item{outdir}{: directory to store results of deseq2}
+\item{outdir}{directory to store results of deseq2}
 
-\item{entity}{: scientific name of organism to convert gene to symbol}
+\item{entity}{scientific name of organism}
 
-\item{formula_object}{string denoting formula}
+\item{formula_object}{design formula, e.g. ~grp.idx or ~newSampleName+grp.idx}
 
-\item{coldat}{the dataframe for phenotype information of all sample}
+\item{coldat}{DataFrame of sample information, sample names as row names}
 
 \item{npca}{number of genes to use for pca}
 
 \item{nheatmap}{number of genes for heatmap}
 }
 \value{
-fold change values
+list with logfoldchange, normalized_count and keggorgcode
 }
 \description{
-run_deseq2 takes counts and the list indicating reference and samples and the
-directory where the results are stored and performs the deseq2 analysis
-The output is result table with columns of genes and log2FoldChange from
-result of deseq2 analysis and a volcanoplot.
-For a paired experiment, sample name of the pair should be same but their class is different
-It returns the log2foldChange to be used by GAGE for gene set analysis.
+run_deseq2 takes counts, the sample design and the output directory, and
+performs the standard DESeq2 analysis (median-of-ratios normalization,
+dispersion estimation, Wald test). It supports the same unpaired and paired
+designs as run_edgeR() through formula_object and coldat.
+Outputs: result tables (original IDs and Entrez IDs), normalized counts,
+a volcano plot with gene symbols, and PCA / heatmap of VST values.
+It returns the (unshrunken) log2 fold changes, named by Entrez ID, used by GAGE.
 }

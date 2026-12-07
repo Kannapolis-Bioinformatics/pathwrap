@@ -7,6 +7,7 @@ export(run_combinedpath_analysis)
 export(run_compound_kegg_gsets)
 export(run_deseq2)
 export(run_differerntial_gene_analysis)
+export(run_edgeR)
 export(run_fastp)
 export(run_gene_gsets_analysis)
 export(run_qc)
@@ -19,7 +20,6 @@ import(Rfastp)
 import(Rhisat2)
 import(Rsamtools)
 import(ShortRead)
-import(edgeR)
 import(fastqcr)
 import(gage)
 import(ggplot2)
@@ -37,7 +37,14 @@ importFrom(AnnotationDbi,
   saveDb
 )
 importFrom(ComplexHeatmap,pheatmap)
-importFrom(DESeq2,DESeqDataSetFromMatrix)
+importFrom(DESeq2,
+  DESeq,
+  DESeqDataSetFromMatrix,
+  counts,
+  results,
+  varianceStabilizingTransformation,
+  vst
+)
 importFrom(QuasR,
   qAlign,
   qCount
@@ -50,9 +57,26 @@ importFrom(dplyr,
   mutate,
   select
 )
+importFrom(edgeR,
+  DGEList,
+  cpm,
+  filterByExpr,
+  glmQLFTest,
+  glmQLFit,
+  normLibSizes,
+  topTags
+)
 importFrom(grDevices,
   dev.off,
   tiff
 )
 importFrom(methods,is)
-importFrom(stringr,str_replace_all)
+importFrom(stats,
+  model.matrix,
+  na.omit,
+  prcomp
+)
+importFrom(stringr,
+  str_remove,
+  str_replace_all
+)

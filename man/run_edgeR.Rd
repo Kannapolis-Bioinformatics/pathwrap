@@ -2,27 +2,48 @@
 % Please edit documentation in R/path_rna_edgeR.R
 \name{run_edgeR}
 \alias{run_edgeR}
-\title{Run standard edgeR2 for differential gene expression analysis and
-plot volcano plots}
+\title{Run edgeR for differential gene expression analysis and plot volcano,
+PCA and heatmap, mirroring run_deseq2()}
 \usage{
-run_edgeR(cnts, outdir, grp.idx, entity)
+run_edgeR(
+  cnts,
+  outdir,
+  entity,
+  formula_object,
+  coldat,
+  npca,
+  nheatmap,
+  filter_by_expr = FALSE
+)
 }
 \arguments{
-\item{cnts}{: counts of genes}
+\item{cnts}{gene counts as data.frame, genes in rows, samples in columns
+(by default already zero-filtered by run_differerntial_gene_analysis)}
 
-\item{outdir}{the  parent directory in which edgeR results will be stored}
+\item{outdir}{directory to store results}
 
-\item{grp.idx}{: index of the reference and sample for differential analysis as factor}
+\item{entity}{scientific name of organism}
 
-\item{entity}{name of organism whose analysis is being done}
+\item{formula_object}{design formula, e.g. ~grp.idx or ~newSampleName+grp.idx}
+
+\item{coldat}{data frame / DataFrame of sample information (same as DESeq2)}
+
+\item{npca}{number of genes to use for PCA}
+
+\item{nheatmap}{number of genes for heatmap}
+
+\item{filter_by_expr}{if TRUE, apply edgeR::filterByExpr() before
+normalization (use when pathwrap's zero filter is turned off)}
 }
 \value{
-log fold expression values
+list with logfoldchange, normalized_count and keggorgcode
 }
 \description{
-run_edgeR takes counts and the list indicating reference and samples and
-the directory where the results are stored and performs the edgeR analysis
-The output is result table with columns of genes and logFC from result of
-edgeR analysis and a volcanoplot.
-It returns the logFC to be used by GAGE for gene set analysis.
+run_edgeR takes counts, the sample design and the output directory, and
+performs an edgeR quasi-likelihood analysis (TMM normalization with
+normLibSizes, glmQLFit, glmQLFTest). It supports the same unpaired and
+paired designs as run_deseq2() through formula_object and coldat.
+Outputs: result tables (original IDs and Entrez IDs), TMM-normalized
+counts, a volcano plot with gene symbols, and PCA / heatmap of logCPM.
+It returns the log2 fold changes (named by Entrez ID) used by GAGE.
 }

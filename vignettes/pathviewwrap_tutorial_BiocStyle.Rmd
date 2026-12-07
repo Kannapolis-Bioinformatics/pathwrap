@@ -94,7 +94,7 @@ cat(paste(
 ```
 </pre>
 
-For paired experiment design;
+For paired experiment design, with single end reads per sample;
 
 <pre>
 ```{r sampleFilepairedexperiment, echo = FALSE, results="asis"}
@@ -147,9 +147,10 @@ To run you can create a results folder and give that as argument in the function
 If argument to outdir is not given, a result directory is created in the present
 working directory of R. 
 
-Also, when ref.dir = NA, it uses the reference annotation and genome package 
-provided by bioconductor and installed in the system. To provide reference files
-the location to the directory where files are stored should be provided.
+Also, when ref.dir = NA, pathwrap uses the reference annotation and genome package 
+provided by bioconductor and installed in the system. Alternatively, to provide reference files
+the location to the directory where files are stored should be provided. This folder
+should be writable to write reference indexes. 
 
 *NOTES:*
 Please make sure that any path does not have trailing “/” at the end.
@@ -165,7 +166,6 @@ To run the wrapper,
 if (interactive()){
     pathwrap(
      phenofile = phenofile,
-        
     entity = "Mus musculus"
     )
     }
@@ -196,7 +196,7 @@ if (interactive()){
 Pathwrap is a wrapper function/package that allows users to analyse the 
 RNASeq data from the raw files to the pathway visualization.
 It does quality control analysis of raw files, performs adapter and quality 
-trimming, builds genome index and does alignemnet , counts genes perfoms 
+trimming, builds genome index and does alignment , counts genes performs 
 differential gene expression analysis, does gene enrichment test using GAGE and
 visualize the enriched pathways using Pathview all using one wrapper function.
 It has the ability to continue the analysis if it is halted at any stage and 
@@ -223,20 +223,20 @@ quality trimming.
 
 **STEP 2: Making txdb obj**
 
-The wrapper then makes TxDb object either from annnotation file or by loading 
+The wrapper then makes TxDb object either from annotation file or by loading 
 from the annotation package. Make_txdbobj uses the makeTxDbFromGFF to make TxDb 
 object from transcript annotations available in gtf file in ref.dir or if 
-ref.dir is NA, it makes txdb object fromt the annotaion package
+ref.dir is NA, it makes txdb object fromt the annotaion package. 
 
 **STEP 3 : Alignment and counting**
 
-After the txdb object is formed, the wrapper runs the Rhisat2 or Rbowtie for 
-alignment on paired or single end mode depending on data. It saves the alignment
-object in RDS file which can be loaded in R for further analysis. If the 
-reference index is not found in the reference directory, it creates reference 
-index before running alignment. If the refernece genome is a package the 
-reference index is created as R package. It generates the barplot of mapped 
-and unmapped sequence reads.
+After the txdb object is formed, the wrapper runs the Rhisat2 (default) or 
+Rbowtie for alignment on paired or single end mode depending on data. It saves 
+the alignment object in RDS file which can be loaded in R for further analysis. 
+If the reference index is not found in the reference directory, it creates 
+reference index before running alignment. If the refernece genome is a package, 
+reference index is created as R package in the same directory where reference 
+library is stored. It generates the barplot of mapped and unmapped sequence reads.
 
 **STEP 4: Counting aligned sequences**
 
@@ -276,7 +276,8 @@ enrichment is run when mode="combined".
 **STEP 7: Visualizing the pathway using Pathview**
 
 Finally the top enriched pathways with "q.val" < 0.1 are visualized using 
-Pathview. 
+Pathview. If not pathways are enriched, then top pathways based on the 
+lowest p-val is selected. 
 
 There is check at each step, so that if analysis fails at any stage due to any
 reason, result of previous analysis is saved and new run can be run starting 

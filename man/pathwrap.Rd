@@ -59,7 +59,7 @@ eukaryotic species}
 \item{nheatmap}{number of genes for heatmap}
 
 \item{fc_matrix}{logfold change matrix, used in place of running differential
-expression analysis when supplied \link{not currently implemented}}
+expression analysis when supplied (not currently implemented)}
 
 \item{cdatapath}{data path for compound/metabolite data}
 

@@ -51,7 +51,7 @@ run_gage2 <- function(gene_data, gsets,  same.dir, compare, work.dir, gene_id_ty
         write.table(fc.kegg.p$less,file= file.path(work.dir, 
                                                    "gage.out_less.sig.tsv"), 
                     sep = "\t", quote = F, col.names = NA, row.names = TRUE)
-    
+        
         sel <- fc.kegg.p$less[, "q.val"] < q_cutoff  &  !is.na(fc.kegg.p$less[, "q.val"])
         if(sum(sel)==0){
             sel <- c(1,2,3,4,5,6)
@@ -66,7 +66,7 @@ run_gage2 <- function(gene_data, gsets,  same.dir, compare, work.dir, gene_id_ty
         path.ids2 <-  str_sub( path.ids , 4,10)
     }else {
         path.ids2 <-  str_sub( path.ids , 4,8)
-        }
+    }
     
     message("this is path ids found by gage")
     message(path.ids2)
