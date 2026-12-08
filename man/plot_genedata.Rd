@@ -41,3 +41,8 @@ nothing returned
 whose expression is more than that of background genes for all the samples
 genes counts are normalized counts using deseq2
 }
+\details{
+The heatmap and scatterplot PDFs are drawn by \code{\link[gage:geneData]{gage::geneData()}}. Their page
+size and margins are scaled to the number of genes and samples and to the
+length of the gene and sample labels, so that labels are not cut off.
+}
